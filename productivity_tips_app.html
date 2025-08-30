@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Productivity Tips</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #f7f3ee 0%, #e8ddd0 50%, #d9c7a8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #4a3f35;
+        }
+
+        .container {
+            background: #faf8f5;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(139, 115, 85, 0.15);
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(217, 199, 168, 0.3);
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            background: #8b7355;
+            color: #faf8f5;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #3d332a;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            color: #8b7355;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .tip-card {
+            background: #f0ebe4;
+            color: #3d332a;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 8px 25px rgba(139, 115, 85, 0.12);
+            transform: translateY(0);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(217, 199, 168, 0.2);
+            position: relative;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 115, 85, 0.18);
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d9c7a8, #c4a982, #a08760);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .tip-number {
+            background: rgba(139, 115, 85, 0.1);
+            color: #8b7355;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .tip-text {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            font-weight: 400;
+            color: #2d241c;
+        }
+
+        .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        .btn-container {
+            margin-top: 40px;
+        }
+
+        .new-tip-btn {
+            background: #8b7355;
+            color: #faf8f5;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(139, 115, 85, 0.25);
+            margin: 0 10px;
+            letter-spacing: 0.5px;
+            font-family: inherit;
+        }
+
+        .new-tip-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(139, 115, 85, 0.35);
+            background: #9d8060;
+        }
+
+        .new-tip-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .stats {
+            background: rgba(240, 235, 228, 0.6);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            color: #3d332a;
+            font-weight: 500;
+            font-size: 1.05rem;
+            border: 1px solid rgba(217, 199, 168, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .decorative-dots {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(139, 115, 85, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tip-text {
+                font-size: 1.2rem;
+            }
+
+            .tip-card {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decorative-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <div class="header">
+            <div class="badge">Mindful & Practical</div>
+            <h1>Productivity Tips</h1>
+            <p class="subtitle">Elegant insights for a more efficient day</p>
+        </div>
+
+        <div class="tip-card fade-in" id="tipCard">
+            <span class="emoji" id="tipEmoji">🌿</span>
+            <div class="tip-number" id="tipNumber">Tip #1</div>
+            <div class="tip-text" id="tipText">Click below to discover your first productivity insight</div>
+        </div>
+
+        <div class="btn-container">
+            <button class="new-tip-btn" onclick="getNewTip()">Discover New Tip</button>
+        </div>
+
+        <div class="stats" id="stats">
+            Tips discovered today: <span id="tipCount">0</span>
+        </div>
+    </div>
+
+    <script>
+        const tips = [
+            {
+                text: "Use the 2-minute rule: If a task takes less than 2 minutes, do it immediately instead of adding it to your to-do list.",
+                emoji: "⏰"
+            },
+            {
+                text: "Time-block your calendar. Assign specific time slots to different types of work for better focus and productivity.",
+                emoji: "📅"
+            },
+            {
+                text: "Follow the 80/20 rule: Focus 80% of your effort on the 20% of tasks that produce the most results.",
+                emoji: "🎯"
+            },
+            {
+                text: "Take regular breaks using the Pomodoro Technique: 25 minutes of focused work followed by a 5-minute break.",
+                emoji: "🍅"
+            },
+            {
+                text: "Prepare tomorrow's priorities before you end today. Start each morning with clear direction.",
+                emoji: "🌅"
+            },
+            {
+                text: "Eliminate decision fatigue by creating routines for recurring tasks and choices.",
+                emoji: "🧠"
+            },
+            {
+                text: "Use the 'two-pizza rule' for meetings: If you need more than two pizzas to feed attendees, the meeting is too big.",
+                emoji: "🍕"
+            },
+            {
+                text: "Practice single-tasking. Multitasking reduces efficiency by up to 40%.",
+                emoji: "🎪"
+            },
+            {
+                text: "Keep your workspace clean and organized. A cluttered space leads to a cluttered mind.",
+                emoji: "🧹"
+            },
+            {
+                text: "Use keyboard shortcuts to save time. Learning just 5 shortcuts can save you hours each week.",
+                emoji: "⌨️"
+            },
+            {
+                text: "Set boundaries with notifications. Check email and messages at designated times rather than constantly.",
+                emoji: "📱"
+            },
+            {
+                text: "Apply the 'eat the frog' principle: Tackle your most challenging task first thing in the morning.",
+                emoji: "🐸"
+            },
+            {
+                text: "Use templates for repetitive tasks like emails, reports, or presentations to save time and maintain consistency.",
+                emoji: "📝"
+            },
+            {
+                text: "Invest in learning new skills that automate or streamline your regular work processes.",
+                emoji: "🚀"
+            },
+            {
+                text: "Practice saying 'no' to non-essential commitments that don't align with your goals.",
+                emoji: "🛡️"
+            },
+            {
+                text: "Keep a 'done' list alongside your to-do list to track accomplishments and maintain motivation.",
+                emoji: "✅"
+            },
+            {
+                text: "Use the 'parking lot' method: Keep a separate list for random thoughts that pop up during focused work.",
+                emoji: "🅿️"
+            },
+            {
+                text: "Optimize your energy by scheduling demanding tasks during your natural peak hours.",
+                emoji: "⚡"
+            },
+            {
+                text: "Create a shutdown ritual at the end of your workday to mentally transition and improve work-life balance.",
+                emoji: "🌙"
+            },
+            {
+                text: "Use the 5-minute rule: Commit to working on a task for just 5 minutes to overcome procrastination.",
+                emoji: "⏱️"
+            }
+        ];
+
+        let currentTipIndex = -1;
+        let tipCount = 0;
+
+        function getNewTip() {
+            // Get a random tip that's different from the current one
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * tips.length);
+            } while (newIndex === currentTipIndex && tips.length > 1);
+
+            currentTipIndex = newIndex;
+            tipCount++;
+
+            const tip = tips[currentTipIndex];
+            
+            // Update the content
+            document.getElementById('tipEmoji').textContent = tip.emoji;
+            document.getElementById('tipNumber').textContent = `Tip #${tipCount}`;
+            document.getElementById('tipText').textContent = tip.text;
+            document.getElementById('tipCount').textContent = tipCount;
+
+            // Add animation
+            const tipCard = document.getElementById('tipCard');
+            tipCard.classList.remove('fade-in');
+            setTimeout(() => {
+                tipCard.classList.add('fade-in');
+            }, 10);
+        }
+
+        // Load first tip on page load
+        window.addEventListener('load', () => {
+            getNewTip();
+        });
+    </script>
+</body>
+</html>
